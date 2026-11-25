@@ -166,7 +166,6 @@ Before any code, you will get Copilot Chat to produce a **file-by-file plan**. N
 
 1. Click the **+** button at the top of the chat panel to start a fresh chat session.
 2. Below the chat input, click the mode button (it shows **Interactive**). The **Agent mode** menu opens. Choose **Plan**. Plan mode keeps Copilot Chat from writing files while you shape the plan.
-
 3. Ask Copilot Chat for a plan only. A useful prompt looks roughly like this (write your own version):
 
    > Plan only, no code. We are building a Pomodoro web app: 25-minute work, 5-minute break, pause / resume / reset, circular progress, sound on transition, session counter persisted to localStorage. Three files: `index.html`, `style.css`, `app.js`. List each file with its responsibilities and the function signatures you would create. End with a sensible build order.
@@ -221,9 +220,6 @@ Now turn the plan into empty files and stubs. Note which complexity **Copilot Fu
 2. Click **+** at the bottom left of the chat input and choose `PLAN.md` from the list so it is **attached** as context. A `PLAN.md` chip appears above your prompt.
 3. Check the mode below the chat input says **Interactive**. A first prompt could be:
 
-   > Scaffold the three files according to the attached `PLAN.md`. Empty function bodies. No timer logic yet. Make sure `index.html` loads `style.css` and `app.js` and shows a placeholder timer label.
-   >
-
    ![Scaffold prompt being sent in Interactive mode](https://raw.githubusercontent.com/codeblazar/FileImageShare/main/PET/C240/Lesson11/05-scaffold-prompt.png)
 4. Read the diff carefully - then accept it.
 
@@ -248,10 +244,10 @@ Now turn the plan into empty files and stubs. Note which complexity **Copilot Fu
 
 | Item                                                        | Result |
 | ----------------------------------------------------------- | ------ |
-| Three files exist                                           |        |
-| `index.html` loads via Live Server with no console errors |        |
-| Function names match `PLAN.md`                            |        |
-| Model **Copilot Fusion** picked for the scaffold turn |        |
+| Three files exist                                           | yes    |
+| `index.html` loads via Live Server with no console errors | yes    |
+| Function names match `PLAN.md`                            | yes    |
+| Model **Copilot Fusion** picked for the scaffold turn | yes    |
 
 ---
 
@@ -373,14 +369,14 @@ Now refresh the page (**F5**). Your counter should show **3**. (Use the same key
 
 For the remaining features, write your own prompts in the same shape: **what file, what behaviour, what to leave alone, one feature at a time**.
 
-| # | Feature                        | Done? (yes/no) | Model **Copilot Fusion** picked | One thing that worked or did not |
-| - | ------------------------------ | -------------- | ------------------------------------- | -------------------------------- |
-| 1 | Work timer countdown           |                |                                       |                                  |
-| 2 | Pause / resume / reset         |                |                                       |                                  |
-| 3 | Work to break auto switch      |                |                                       |                                  |
-| 4 | Circular progress              |                |                                       |                                  |
-| 5 | Sound on transition            |                |                                       |                                  |
-| 6 | Session counter (localStorage) |                |                                       |                                  |
+| # | Feature                        | Done? (yes/no) | Model **Copilot Fusion** picked | One thing that worked or did not                             |
+| - | ------------------------------ | -------------- | ------------------------------------- | ------------------------------------------------------------ |
+| 1 | Work timer countdown           | yes            | Check Copilot                         | Timer counts down from 25:00 correctly                       |
+| 2 | Pause / resume / reset         | yes            | Check Copilot                         | Pausing keeps the remaining time, and reset returns to 25:00 |
+| 3 | Work to break auto switch      | yes            | Check Copilot                         | Timer automatically switches between Work and Break          |
+| 4 | Circular progress              | yes            | Check Copilot                         | The progress ring decreases as the timer counts down         |
+| 5 | Sound on transition            | yes            | Check Copilot                         | Clicking the buttons plays a short beep                      |
+| 6 | Session counter (localStorage) | yes            | Check Copilot                         | The completed session count stays saved after refreshing     |
 
 > **Tip:** if you forget to start a fresh session, the chat fills with old context from earlier features. The fix is the **+** button at the top of the chat panel.
 
@@ -392,18 +388,18 @@ Once your six features are working, open `index.html` and change the visible hea
 
 | Item                                                                                                                                                 | Result |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| Timer counts down 25 minutes and switches to a 5-minute break                                                                                        |        |
-| Pause, resume, and reset all work                                                                                                                    |        |
-| A short beep plays when you press any button, and a sound plays on each transition (after the first user click - browsers block autoplay until then) |        |
-| Session counter survives a browser refresh                                                                                                           |        |
-| Page heading reads `Pomodoro by <Your Name>` with your actual name                                                                                 |        |
+| Timer counts down 25 minutes and switches to a 5-minute break                                                                                        | yes    |
+| Pause, resume, and reset all work                                                                                                                    | yes    |
+| A short beep plays when you press any button, and a sound plays on each transition (after the first user click - browsers block autoplay until then) | yes    |
+| Session counter survives a browser refresh                                                                                                           | yes    |
+| Page heading reads `Pomodoro by <Your Name>` with your actual name                                                                                 | yes    |
 
 **Reflect:**
 
-| Question                                                                                                                     | Your Answer |
-| ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Which feature did **Copilot Fusion** rate the most complex? Was the prompt clear, or was it carrying too much context? |             |
-| Did you ever skip the fresh-session step and regret it? What happened?                                                       |             |
+| Question                                                                                                                     | Your Answer                                                                                                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Which feature did **Copilot Fusion** rate the most complex? Was the prompt clear, or was it carrying too much context? | the circular progress feature was the most complex because it involved HTML, CSS and JavaScript. The prompt was quite clear since i explained what i wanted the ring to do.                                    |
+| Did you ever skip the fresh-session step and regret it? What happened?                                                       | yes, i continued using the same chat once, and Copilot started making changes to things i didn't ask for. i realised that starting a fresh chat for each feature made it easier to focus on one task at a time |
 
 ---
 
@@ -434,9 +430,9 @@ VS Code now has its own built-in browser, and Copilot Chat can drive it with **P
 
 | Step                                                          | Result |
 | ------------------------------------------------------------- | ------ |
-| Copilot opened the app in VS Code's built-in browser          |        |
-| `pomodoro-shot.png` was created by Copilot Chat             |        |
-| Model **Copilot Fusion** picked for the screenshot turn |        |
+| Copilot opened the app in VS Code's built-in browser          | yes    |
+| `pomodoro-shot.png` was created by Copilot Chat             | yes    |
+| Model **Copilot Fusion** picked for the screenshot turn | yes    |
 
 ---
 
@@ -493,10 +489,10 @@ Tests are not the focus of this lesson, but writing **one** test trains the habi
 
 | Item                                                         | Result |
 | ------------------------------------------------------------ | ------ |
-| `test.html` exists                                         |        |
-| You ran it and saw a result (pass or fail)                   |        |
-| If it failed, Copilot Chat explained the cause before fixing |        |
-| Model **Copilot Fusion** picked for the test turn      |        |
+| `test.html` exists                                         | yes    |
+| You ran it and saw a result (pass or fail)                   | yes    |
+| If it failed, Copilot Chat explained the cause before fixing | -      |
+| Model **Copilot Fusion** picked for the test turn      | yes    |
 
 > **Tip:** writing the assertion **before** the fix is the same discipline as writing a plan before code. Both stop you from accepting confident-but-wrong output.
 
@@ -510,14 +506,14 @@ Tests are not the focus of this lesson, but writing **one** test trains the habi
 
 This is the most important block. Be honest. We grade engagement with the reflection, not whether your Pomodoro shipped.
 
-| Question                                                                                                                                                             | Your Answer |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Did **Copilot Fusion** ever say a task had *high* complexity? Which task was it?                                                                             |             |
-| Which exercise (2-8) used the most AI credits? (The credits used show at the bottom of each reply.) Why do you think that is?                                        |             |
-| In which tasks did **Copilot Fusion** say *low* complexity? Which tasks did it rate *medium* or *high*?                                                  |             |
-| Did you ever override **Copilot Fusion** with the model picker? If yes, why? If no, was there a moment you wished you had?                                     |             |
-| What did Playwright let the model see that you could not have explained in words? *(or, if you skipped Exercise 7: what kind of bug do you think it would catch?)* |             |
-| What is one thing about session hygiene (fresh chat, attaching files, narrow prompts) that you will keep doing in Lesson 12?                                         |             |
+| Question                                                                                                                                                             | Your Answer                                                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Did **Copilot Fusion** ever say a task had *high* complexity? Which task was it?                                                                             |                                                                                                                                                     |
+| Which exercise (2-8) used the most AI credits? (The credits used show at the bottom of each reply.) Why do you think that is?                                        | Exercise 4 used the most credits because I had to build different features and sometimes ask Copilot to fix things that weren't working properly    |
+| In which tasks did **Copilot Fusion** say *low* complexity? Which tasks did it rate *medium* or *high*?                                                  | simple tasks like the session counter to be low complexity, while the timer controls and sound effects would be medium                              |
+| Did you ever override **Copilot Fusion** with the model picker? If yes, why? If no, was there a moment you wished you had?                                     | no, i just let Copilot Fusion choose the models for me                                                                                              |
+| What did Playwright let the model see that you could not have explained in words? *(or, if you skipped Exercise 7: what kind of bug do you think it would catch?)* | i think Playwright could help the model see how the app actually behaved in the browser                                                            |
+| What is one thing about session hygiene (fresh chat, attaching files, narrow prompts) that you will keep doing in Lesson 12?                                         | i will continue starting a fresh chat for each feature because it helps Copilot focus on one task without getting confused by previous instructions |
 
 ---
 

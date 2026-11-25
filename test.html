@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro phase switch test</title>
+    <style>
+      body {
+        margin: 2rem;
+        color: #1d2840;
+        font-family: system-ui, sans-serif;
+      }
+
+      #result {
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      #result[data-result="pass"] {
+        color: #16803c;
+      }
+
+      #result[data-result="fail"] {
+        color: #b42318;
+      }
+
+      iframe {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        border: 0;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Pomodoro Work-to-Break test</h1>
+    <p id="result" role="status" aria-live="polite">Running test...</p>
+    <iframe id="app" src="index.html" title="Pomodoro timer test fixture"></iframe>
+
+    <script>
+      const result = document.getElementById("result");
+      const appFrame = document.getElementById("app");
+      const previousSessionCount = localStorage.getItem("completedSessions");
+
+      function finishTest(passed, message) {
+        result.dataset.result = passed ? "pass" : "fail";
+        result.textContent = `${passed ? "PASS" : "FAIL"}: ${message}`;
+      }
+
+      appFrame.addEventListener("load", () => {
+        try {
+          const appDocument = appFrame.contentDocument;
+          const phaseLabel = appDocument.getElementById("mode-label");
+
+          if (phaseLabel.textContent !== "Work") {
+            finishTest(false, 'the timer did not start in the "Work" phase.');
+            return;
+          }
+
+          appFrame.contentWindow.eval("remainingSeconds = 1; tick();");
+          finishTest(
+            phaseLabel.textContent === "Break",
+            phaseLabel.textContent === "Break"
+              ? 'the phase changed from "Work" to "Break" at 00:00.'
+              : `expected "Break", but found "${phaseLabel.textContent}".`,
+          );
+        } catch (error) {
+          finishTest(false, `the test could not run: ${error.message}`);
+        } finally {
+          if (previousSessionCount === null) {
+            localStorage.removeItem("completedSessions");
+          } else {
+            localStorage.setItem("completedSessions", previousSessionCount);
+          }
+        }
+      });
+
+      appFrame.addEventListener("error", () => {
+        finishTest(false, "the Pomodoro app could not be loaded.");
+      });
+    </script>
+  </body>
+</html>
