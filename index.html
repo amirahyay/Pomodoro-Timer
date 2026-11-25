@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>FocusForge Pomodoro</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <p class="eyebrow">FOCUSFORGE</p>
+        <h1>Pomodoro timer</h1>
+        <p class="intro">Make space for focused work, one session at a time.</p>
+      </header>
+
+      <section class="timer-card" aria-label="Pomodoro timer">
+        <p class="mode-label" id="mode-label">Work session</p>
+
+        <div
+          class="progress-ring"
+          id="progress-ring"
+          role="progressbar"
+          aria-label="Timer progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="100"
+        >
+          <svg class="progress-ring__svg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="progress-ring__track" cx="120" cy="120" r="108"></circle>
+            <circle class="progress-ring__value" cx="120" cy="120" r="108"></circle>
+          </svg>
+          <p class="timer-display" id="timer-display" role="timer" aria-live="off">
+            25:00
+          </p>
+        </div>
+
+        <div class="timer-controls" aria-label="Timer controls">
+          <button class="button button--primary" id="start-button" type="button">
+            Start
+          </button>
+          <button class="button" id="pause-button" type="button" disabled>
+            Pause
+          </button>
+          <button class="button" id="resume-button" type="button" disabled>
+            Resume
+          </button>
+          <button class="button button--quiet" id="reset-button" type="button" disabled>
+            Reset
+          </button>
+        </div>
+
+        <p class="session-count">
+          Completed sessions
+          <span class="session-count__value" id="session-count">0</span>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

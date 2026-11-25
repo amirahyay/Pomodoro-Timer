@@ -1,0 +1,4 @@
+## house rules
+ 1. Keep the project limited to index.html, style.css and app.js. Do not create extra files unless I ask.
+ 2. Write simple and readable code using HTML, CSS and vanilla JavaScript. Avoid unnecessary complexity.
+ 3. Only change what is needed for the requested feature and make sure existing features continue working.
